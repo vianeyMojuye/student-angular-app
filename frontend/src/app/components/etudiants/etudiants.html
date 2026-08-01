@@ -1,0 +1,132 @@
+<div class="page">
+
+  <div class="page-header">
+    <h1>Gestion des étudiants</h1>
+    <p class="subtitle">API locale — <code>http://localhost:3000/etudiants</code></p>
+  </div>
+
+  <!-- Message de retour (succès / erreur) -->
+  @if (message()) {
+    <div class="message">{{ message() }}</div>
+  }
+
+  <!-- ── FORMULAIRE D'AJOUT (POST) ───────────────────────── -->
+  <div class="card form-card">
+    <h2>Ajouter un étudiant <span class="badge badge-post">POST</span></h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Nom</label>
+        <input [formField]="nouvelEtudiantForm.nom" placeholder="Ex: Jean Dupont" />
+        @if (nouvelEtudiantForm.nom().touched() && nouvelEtudiantForm.nom().invalid()) {
+          <span class="field-error">{{ nouvelEtudiantForm.nom().errors()[0].message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label>Matière</label>
+        <input [formField]="nouvelEtudiantForm.matiere" placeholder="Ex: Angular" />
+        @if (nouvelEtudiantForm.matiere().touched() && nouvelEtudiantForm.matiere().invalid()) {
+          <span class="field-error">{{ nouvelEtudiantForm.matiere().errors()[0].message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label>Note /20</label>
+        <input [formField]="nouvelEtudiantForm.note" type="number" />
+        @if (nouvelEtudiantForm.note().touched() && nouvelEtudiantForm.note().invalid()) {
+          <span class="field-error">{{ nouvelEtudiantForm.note().errors()[0].message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input [formField]="nouvelEtudiantForm.email" placeholder="Ex: jean@ecole.fr" />
+        @if (nouvelEtudiantForm.email().touched() && nouvelEtudiantForm.email().invalid()) {
+          <span class="field-error">{{ nouvelEtudiantForm.email().errors()[0].message }}</span>
+        }
+      </div>
+    </div>
+
+    <button class="btn btn-post" (click)="ajouterEtudiant()">
+      + Ajouter l'étudiant
+    </button>
+  </div>
+
+  <!-- ── LISTE DES ÉTUDIANTS (GET) ───────────────────────── -->
+  <div class="card">
+    <h2>
+      Liste des étudiants
+      <span class="badge badge-get">GET</span>
+      <span class="badge badge-put">PUT</span>
+      <span class="badge badge-delete">DELETE</span>
+      <span class="count">{{ etudiants().length }} étudiant(s)</span>
+    </h2>
+
+    @if (chargement()) {
+      <p class="loading">Chargement depuis l'API...</p>
+    }
+
+    @if (erreur()) {
+      <p class="empty">{{ erreur() }}</p>
+    }
+
+    @if (!chargement() && !erreur() && etudiants().length === 0) {
+      <p class="empty">Aucun étudiant trouvé. Vérifiez que json-server est démarré.</p>
+    }
+
+    @if (etudiants().length > 0) {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Matière</th>
+            <th>Note</th>
+            <th>Email</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- @for : une ligne par étudiant renvoyé par l'API -->
+          @for (e of etudiants(); track e.id) {
+            @if (etudiantEnEdition && etudiantEnEdition.id === e.id) {
+              <!-- ── Ligne en édition (PUT) ─────────────────── -->
+              <tr class="row-edition">
+                <td class="id">{{ e.id }}</td>
+                <td><input [(ngModel)]="etudiantEnEdition.nom" /></td>
+                <td><input [(ngModel)]="etudiantEnEdition.matiere" /></td>
+                <td><input [(ngModel)]="etudiantEnEdition.note" type="number" min="0" max="20" /></td>
+                <td><input [(ngModel)]="etudiantEnEdition.email" /></td>
+                <td>
+                  <button class="btn btn-post" (click)="enregistrerEdition()">Enregistrer</button>
+                  <button class="btn btn-refresh" (click)="annulerEdition()">Annuler</button>
+                </td>
+              </tr>
+            } @else {
+              <tr>
+                <td class="id">{{ e.id }}</td>
+                <td class="nom">{{ e.nom }}</td>
+                <td>{{ e.matiere }}</td>
+                <td>
+                  <span class="note" [ngClass]="couleurNote(e.note)">{{ e.note }}/20</span>
+                </td>
+                <td class="email">{{ e.email }}</td>
+                <td>
+                  <button class="btn btn-edit" (click)="demarrerEdition(e)">
+                    Modifier
+                  </button>
+                  <button class="btn btn-delete" (click)="supprimerEtudiant(e.id!, e.nom)">
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    }
+
+    <button class="btn btn-refresh" (click)="chargerEtudiants()">
+      Rafraîchir la liste
+    </button>
+  </div>
+
+</div>

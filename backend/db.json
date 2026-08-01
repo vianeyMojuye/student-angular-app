@@ -1,0 +1,39 @@
+{
+  "etudiants": [
+    {
+      "id": 1,
+      "nom": "Alice Dupond",
+      "matiere": "Angular",
+      "note": 18,
+      "email": "alice@ecole.fr"
+    },
+    {
+      "id": 2,
+      "nom": "Bob Martin",
+      "matiere": "React",
+      "note": 15,
+      "email": "bob@ecole.fr"
+    },
+    {
+      "id": 3,
+      "nom": "Claire Bernard",
+      "matiere": "Vue.js",
+      "note": 17,
+      "email": "claire@ecole.fr"
+    },
+    {
+      "id": 4,
+      "nom": "David Morel",
+      "matiere": "Angular",
+      "note": 14,
+      "email": "david@ecole.fr"
+    },
+    {
+      "id": 5,
+      "nom": "Emma Leroy",
+      "matiere": "Node.js",
+      "note": 16,
+      "email": "emma@ecole.fr"
+    }
+  ]
+}
