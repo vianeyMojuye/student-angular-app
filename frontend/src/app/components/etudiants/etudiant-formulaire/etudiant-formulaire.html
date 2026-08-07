@@ -1,0 +1,41 @@
+<p-card>
+  <ng-template #title>
+    <div class="flex align-items-center gap-2">
+      <span>Ajouter un étudiant</span>
+      <p-tag value="POST" severity="info" />
+    </div>
+  </ng-template>
+
+  <div class="grid formgrid">
+    <div class="field col-12 md:col-6">
+      <label class="block mb-2">Nom</label>
+      <input pInputText fluid [formField]="nouvelEtudiantForm.nom" placeholder="Ex: Jean Dupont" />
+      @if (nouvelEtudiantForm.nom().touched() && nouvelEtudiantForm.nom().invalid()) {
+        <small class="p-error block mt-1">{{ nouvelEtudiantForm.nom().errors()[0].message }}</small>
+      }
+    </div>
+    <div class="field col-12 md:col-6">
+      <label class="block mb-2">Matière</label>
+      <input pInputText fluid [formField]="nouvelEtudiantForm.matiere" placeholder="Ex: Angular" />
+      @if (nouvelEtudiantForm.matiere().touched() && nouvelEtudiantForm.matiere().invalid()) {
+        <small class="p-error block mt-1">{{ nouvelEtudiantForm.matiere().errors()[0].message }}</small>
+      }
+    </div>
+    <div class="field col-12 md:col-6">
+      <label class="block mb-2">Note /20</label>
+      <input pInputText fluid type="number" [formField]="nouvelEtudiantForm.note" />
+      @if (nouvelEtudiantForm.note().touched() && nouvelEtudiantForm.note().invalid()) {
+        <small class="p-error block mt-1">{{ nouvelEtudiantForm.note().errors()[0].message }}</small>
+      }
+    </div>
+    <div class="field col-12 md:col-6">
+      <label class="block mb-2">Email</label>
+      <input pInputText fluid [formField]="nouvelEtudiantForm.email" placeholder="Ex: jean@ecole.fr" />
+      @if (nouvelEtudiantForm.email().touched() && nouvelEtudiantForm.email().invalid()) {
+        <small class="p-error block mt-1">{{ nouvelEtudiantForm.email().errors()[0].message }}</small>
+      }
+    </div>
+  </div>
+
+  <p-button label="Ajouter l'étudiant" icon="pi pi-plus" (onClick)="ajouter()" />
+</p-card>

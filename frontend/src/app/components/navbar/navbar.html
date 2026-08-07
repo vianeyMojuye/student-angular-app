@@ -1,0 +1,25 @@
+<p-toolbar style="position: sticky; top: 0; z-index: 100; border-radius: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);">
+  <ng-template #start>
+    <div class="flex align-items-center gap-2">
+      <p-tag value="ngStudent" severity="danger" />
+      <span class="font-semibold">Student App</span>
+    </div>
+  </ng-template>
+
+  <ng-template #end>
+    <div class="flex align-items-center gap-2">
+      <a pButton [text]="true" label="API Locale (json-server)"
+         routerLink="/etudiants" routerLinkActive #rlaEtudiants="routerLinkActive"
+         [outlined]="rlaEtudiants.isActive"></a>
+      <a pButton [text]="true" label="API Publique (JSONPlaceholder)"
+         routerLink="/public-api" routerLinkActive #rlaPublicApi="routerLinkActive"
+         [outlined]="rlaPublicApi.isActive"></a>
+      <p-button
+        [icon]="themeService.dark() ? 'pi pi-sun' : 'pi pi-moon'"
+        [rounded]="true"
+        [text]="true"
+        [ariaLabel]="themeService.dark() ? 'Passer en mode clair' : 'Passer en mode sombre'"
+        (onClick)="themeService.basculer()" />
+    </div>
+  </ng-template>
+</p-toolbar>

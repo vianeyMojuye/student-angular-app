@@ -1,0 +1,7 @@
+td.id    { color: var(--p-text-muted-color); font-size: 0.8rem; }
+td.nom   { color: var(--p-text-color); font-weight: 600; }
+td.email { color: var(--p-primary-color); font-size: 0.85rem; }
+
+.actions { display: flex; gap: 0.4rem; }
+
+.empty { color: var(--p-text-muted-color); font-style: italic; padding: 1rem 0; text-align: center; }

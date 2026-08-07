@@ -1,6 +1,12 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Button } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
+import { Card } from 'primeng/card';
+import { Tag } from 'primeng/tag';
+import { IconField } from 'primeng/iconfield';
+import { InputIcon } from 'primeng/inputicon';
 
 interface UserPublic {
   id:      number;
@@ -14,7 +20,7 @@ interface UserPublic {
 @Component({
   selector: 'app-public-api',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, Button, InputText, Card, Tag, IconField, InputIcon],
   templateUrl: './public-api.html',
   styleUrl: './public-api.css'
 })

@@ -1,0 +1,75 @@
+<p-card>
+  <ng-template #title>
+    <div class="flex align-items-center gap-2 flex-wrap">
+      <span>Liste des étudiants</span>
+      <p-tag value="GET" severity="success" />
+      <p-tag value="PUT" severity="warn" />
+      <p-tag value="DELETE" severity="danger" />
+      <span class="text-sm text-color-secondary ml-auto">{{ etudiants().length }} étudiant(s)</span>
+    </div>
+  </ng-template>
+
+  @if (erreur()) {
+    <p class="empty">{{ erreur() }}</p>
+  }
+
+  @if (!erreur()) {
+    <p-iconfield styleClass="mb-3">
+      <p-inputicon class="pi pi-search" />
+      <input pInputText fluid type="text" placeholder="Rechercher (nom, matière, email)..."
+             (input)="dt.filterGlobal($any($event.target).value, 'contains')" />
+    </p-iconfield>
+
+    <p-table #dt [value]="etudiants()" [loading]="chargement()" dataKey="id" styleClass="p-datatable-sm"
+             [globalFilterFields]="['nom', 'matiere', 'email']"
+             [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]"
+             [showCurrentPageReport]="true" currentPageReportTemplate="{first} à {last} sur {totalRecords} étudiant(s)">
+      <ng-template #header>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Matière</th>
+          <th>Note</th>
+          <th>Email</th>
+          <th>Action</th>
+        </tr>
+      </ng-template>
+
+      <!-- @for implicite : p-table appelle ce template une fois par étudiant -->
+      <ng-template #body let-e>
+        @if (etudiantEnEdition && etudiantEnEdition.id === e.id) {
+          <!-- ── Ligne en édition (PUT) ─────────────────── -->
+          <tr>
+            <td class="id">{{ e.id }}</td>
+            <td><input pInputText fluid [(ngModel)]="etudiantEnEdition.nom" /></td>
+            <td><input pInputText fluid [(ngModel)]="etudiantEnEdition.matiere" /></td>
+            <td><input pInputText fluid [(ngModel)]="etudiantEnEdition.note" type="number" min="0" max="20" /></td>
+            <td><input pInputText fluid [(ngModel)]="etudiantEnEdition.email" /></td>
+            <td class="actions">
+              <p-button label="Enregistrer" size="small" (onClick)="enregistrerEdition()" />
+              <p-button label="Annuler" size="small" severity="secondary" (onClick)="annulerEdition()" />
+            </td>
+          </tr>
+        } @else {
+          <tr>
+            <td class="id">{{ e.id }}</td>
+            <td class="nom">{{ e.nom }}</td>
+            <td>{{ e.matiere }}</td>
+            <td><p-tag [value]="e.note + '/20'" [severity]="severiteNote(e.note)" /></td>
+            <td class="email">{{ e.email }}</td>
+            <td class="actions">
+              <p-button label="Modifier" size="small" severity="warn" (onClick)="demarrerEdition(e)" />
+              <p-button label="Supprimer" size="small" severity="danger" (onClick)="supprimerEtudiant(e.id!, e.nom)" />
+            </td>
+          </tr>
+        }
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6" class="empty">Aucun étudiant trouvé. Vérifiez que json-server est démarré.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</p-card>

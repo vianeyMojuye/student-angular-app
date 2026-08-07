@@ -1,6 +1,6 @@
 <div class="page">
 
-  <div class="page-header">
+  <div class="page-header mb-4">
     <h1>API publique — JSONPlaceholder</h1>
     <p class="subtitle">
       URL de base : <code>https://jsonplaceholder.typicode.com</code> — Aucune clé requise
@@ -8,43 +8,45 @@
   </div>
 
   <!-- ── Panneau de démo pédagogique ─────────────────────── -->
-  <div class="demo-panel">
+  <div class="demo-panel mb-4">
     <div class="demo-label">Dernière requête envoyée</div>
     <div class="demo-url">{{ dernierAppel() || '(aucune requête encore)' }}</div>
     @if (dernierStatut()) {
-      <div class="demo-statut">
+      <div class="demo-statut flex align-items-center gap-2">
         Statut HTTP :
-        <span [class]="dernierStatut() === 200 ? 'statut-ok' : 'statut-err'">
-          {{ dernierStatut() }} {{ dernierStatut() === 200 ? 'OK ✓' : 'Erreur ✗' }}
-        </span>
+        <p-tag [value]="dernierStatut() + (dernierStatut() === 200 ? ' OK' : ' Erreur')"
+               [severity]="dernierStatut() === 200 ? 'success' : 'danger'" />
       </div>
     }
   </div>
 
   <!-- ── Boutons de requête ───────────────────────────────── -->
-  <div class="card">
-    <h2>Tester les endpoints <span class="badge badge-get">GET</span></h2>
+  <p-card styleClass="mb-4">
+    <ng-template #title>
+      <div class="flex align-items-center gap-2">
+        <span>Tester les endpoints</span>
+        <p-tag value="GET" severity="success" />
+      </div>
+    </ng-template>
 
-    <div class="btn-group">
-      <button class="btn btn-get" (click)="chargerUsers()">
-        GET /users — Tous les utilisateurs
-      </button>
-      <button class="btn btn-get-light" (click)="chargerUserParId(1)">GET /users/1</button>
-      <button class="btn btn-get-light" (click)="chargerUserParId(3)">GET /users/3</button>
-      <button class="btn btn-get-light" (click)="chargerUserParId(7)">GET /users/7</button>
-      <button class="btn btn-reset" (click)="reinitialiser()">Réinitialiser</button>
+    <div class="flex flex-wrap gap-2 mb-3">
+      <p-button label="GET /users — Tous les utilisateurs" (onClick)="chargerUsers()" />
+      <p-button label="GET /users/1" severity="secondary" [outlined]="true" (onClick)="chargerUserParId(1)" />
+      <p-button label="GET /users/3" severity="secondary" [outlined]="true" (onClick)="chargerUserParId(3)" />
+      <p-button label="GET /users/7" severity="secondary" [outlined]="true" (onClick)="chargerUserParId(7)" />
+      <p-button label="Réinitialiser" severity="secondary" [text]="true" (onClick)="reinitialiser()" />
     </div>
 
     <!-- Barre de recherche côté client -->
-    <div class="search-bar">
-      <input
-        [ngModel]="recherche()"
-        (ngModelChange)="filtrer($event)"
-        placeholder="Filtrer par nom ou email..."
-      />
-      <span class="search-info">{{ usersFiltres().length }} résultat(s)</span>
+    <div class="flex align-items-center gap-3">
+      <p-iconfield styleClass="flex-1">
+        <p-inputicon class="pi pi-search" />
+        <input pInputText fluid placeholder="Filtrer par nom ou email..."
+               [ngModel]="recherche()" (ngModelChange)="filtrer($event)" />
+      </p-iconfield>
+      <span class="text-sm text-color-secondary white-space-nowrap">{{ usersFiltres().length }} résultat(s)</span>
     </div>
-  </div>
+  </p-card>
 
   <!-- ── Résultats ────────────────────────────────────────── -->
   @if (chargement()) {
@@ -54,13 +56,13 @@
   @if (!chargement()) {
     <div class="users-grid">
       @for (u of usersFiltres(); track u.id) {
-        <div class="user-card">
-          <div class="user-id">#{{ u.id }}</div>
-          <div class="user-name">{{ u.name }}</div>
-          <div class="user-email">{{ u.email }}</div>
-          <div class="user-phone">{{ u.phone }}</div>
-          <div class="user-company">{{ u.company.name }}</div>
-        </div>
+        <p-card>
+          <ng-template #title>{{ u.name }}</ng-template>
+          <ng-template #subtitle>#{{ u.id }}</ng-template>
+          <p class="user-email">{{ u.email }}</p>
+          <p class="user-phone">{{ u.phone }}</p>
+          <p-tag [value]="u.company.name" severity="warn" />
+        </p-card>
       }
     </div>
   }
